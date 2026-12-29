@@ -11,7 +11,7 @@ with BF16 or use a compatible offline FP8 or INT4 checkpoint.
 
 | Setting | Value |
 |---|---|
-| Image | MUSA-enabled vLLM-Omni with `Magi2BasePipeline` |
+| Image | `vllm-omni:magi-2` with `Magi2BasePipeline` |
 | Hardware | 8x S5000 (80 GiB each), one host with 2 TiB RAM in the validation run |
 | Precision | BF16, W8A8 FP8, W4A16 |
 | Tensor parallelism | TP1 |
@@ -43,8 +43,8 @@ use `--dtype bfloat16`.
 ## Launching the server
 
 Use Bash on a host with the MThreads container runtime. Set `MAGI2_IMAGE` to
-the image available on your host and `MODEL_DIR` to the absolute path of the
-assembled checkpoint. This command targets the `Magi2BasePipeline` interface.
+`<registry>/<project>/vllm-omni:magi-2` using your registry and project name.
+Set `MODEL_DIR` to the absolute path of the assembled checkpoint.
 For builds exposing `Magi2VideoPipeline`, follow the
 [upstream S5000 guide](https://github.com/vllm-project/vllm-omni/blob/main/recipes/SandAI/MAGI-2/MAGI-2-MUSA-MTTS5000.md).
 
