@@ -141,9 +141,18 @@ four recipes serve with `--vae-fast-path channels_last` and leave
 [reference BF16 recipe](qwen-image/qwen-image-2.1-bf16.md#configuration-notes)
 for the VAE fast-path and image-editing options.
 
+## MAGI-2
+
+| Model | Precision | Steps | Hardware | Recipe |
+|---|---|---|---|---|
+| MAGI-2 Base | BF16, W8A8 FP8, W4A16 | 16 | 8x S5000, TP1, Ulysses 8 | [Open recipe](magi-2/magi-2.md) |
+
+Use the recipe's `/v1/videos` example to generate a video with stereo audio
+and verify both streams.
+
 ## Verify a server
 
-The recipes expose an OpenAI-compatible endpoint on port 8000.
+For recipes that serve chat completions on port 8000, use the OpenAI client.
 
 ```python
 from openai import OpenAI
