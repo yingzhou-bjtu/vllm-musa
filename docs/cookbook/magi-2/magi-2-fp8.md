@@ -1,8 +1,8 @@
-# MAGI-2 W8A8
+# MAGI-2 FP8
 
 ## Overview
 
-Generate video with stereo audio using a W8A8 FP8 checkpoint with 128x128
+Generate video with stereo audio using an FP8 checkpoint with 128x128
 weight blocks and dynamic activation quantization.
 
 ## At a glance
@@ -12,7 +12,7 @@ weight blocks and dynamic activation quantization.
 | Image | Prebuilt MAGI-2 image |
 | Hardware | 8x S5000 |
 | Precision | FP8 |
-| Quantization | W8A8 FP8, 128x128 weight blocks, dynamic activations |
+| Quantization | W8A8, 128x128 weight blocks, dynamic activations |
 | Tensor parallelism | TP1 |
 | Sequence parallelism | Ulysses degree 8 |
 | Offload | Distributed layerwise offload (DLO) |
@@ -25,12 +25,12 @@ weight blocks and dynamic activation quantization.
 | Item | Value |
 |---|---|
 | Hardware | 8x S5000 (80 GiB each), TP1, Ulysses degree 8 |
-| Prebuilt image | W8A8 FP8 checkpoint, [10-second D05 request](https://github.com/vllm-project/vllm-omni/blob/main/recipes/SandAI/MAGI-2/MAGI-2-requests.md#text-variations), 250 frames with stereo audio |
+| Prebuilt image | FP8 checkpoint, [10-second D05 request](https://github.com/vllm-project/vllm-omni/blob/main/recipes/SandAI/MAGI-2/MAGI-2-requests.md#text-variations), 250 frames with stereo audio |
 
 ## Launching the server
 
 Start `registry.mthreads.com/mcconline/inference/vllm/vllm-omni:magi-2` with
-all eight GPUs, host networking and host IPC. Mount the assembled W8A8 FP8
+all eight GPUs, host networking and host IPC. Mount the assembled FP8
 checkpoint at `/models/MAGI-2`.
 
 ```bash
